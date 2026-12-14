@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 L5 單字填字母</title>
+<meta name="claude:search" content="An English vocabulary review game for high school students covering Book 1 Lesson 5, Home Again. Each card shows the Chinese meaning and part of speech, and the student fills in two missing letters of the English word, with background music and sound effects. At the end the student gets a score certificate image with their name. Similar to a spelling quiz or letter-gap flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f5c55,#0a2f2c);--card:light-dark(#fffdf6,#17312e);--ink:light-dark(#18302d,#eef7f4);--soft:light-dark(#5c716d,#a7c1bc);--tile:light-dark(#f3efe2,#21423e);--acc:#ffc93c;--ok:#2fb36d;--bad:#ef5b4c;--on:#e8f6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--on);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:760px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(26px,5vw,36px)/1.05 Fredoka,"Noto Sans TC",sans-serif;margin:0;color:#fff}
+h1 span{color:var(--acc)}
+.tb{display:flex;gap:8px}
+.tb button{background:rgba(0,0,0,.22);color:var(--on);font-weight:700}
+.tb button[aria-pressed=true]{background:var(--acc);color:#1d2b29}
+</style>
+<header>
+  <h1>B1 L5 Home Again <span>單字填字母</span></h1>
+  <div class="tb">
+    <button id="mus" type="button" aria-pressed="false">音樂：關</button>
+    <button id="qrb" type="button" hidden>QR Code</button>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.stats{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
+.stats b{font:600 22px Fredoka,sans-serif;color:#fff}
+.stats .pill{background:rgba(0,0,0,.22);border-radius:999px;padding:4px 14px}
+.bar{height:10px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 18px 0 rgba(0,0,0,.18);text-align:center}
+.tag{display:inline-block;font-weight:700;font-size:14px;background:var(--tile);color:var(--soft);border-radius:999px;padding:2px 12px}
+.zh{font-size:clamp(26px,6vw,38px);font-weight:700;margin:14px 0 4px;line-height:1.25}
+.pos{color:var(--soft);font:600 18px Fredoka,"Noto Sans TC",sans-serif;margin-bottom:22px}
+.word{--n:8;display:flex;justify-content:center;gap:clamp(3px,1vw,8px);margin:0 auto 22px}
+.word>*{width:min(52px,calc((100vw - 120px)/var(--n)));aspect-ratio:4/5;display:grid;place-items:center;border-radius:10px;font:600 clamp(20px,5vw,32px) Fredoka,sans-serif}
+.word .l{background:var(--tile)}
+.word input{border:3px dashed var(--acc);background:light-dark(#fff8dc,#2d3a1d);color:var(--ink);text-align:center;padding:0;font:600 clamp(20px,5vw,32px) Fredoka,sans-serif;caret-color:var(--acc)}
+.word input.ok{border:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.word input.bad{border:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.word input.show{border:3px solid var(--soft);color:var(--bad)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.msg{min-height:28px;font-weight:700;margin-bottom:14px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.go{background:var(--acc);color:#1d2b29;font-weight:700;font-size:17px;padding:0 26px}
+.ghost{background:var(--tile);color:var(--ink);font-weight:700}
+.tip{color:rgba(232,246,242,.75);font-size:14px;text-align:center;margin-top:18px}
+.end h2,.intro h2{font:700 34px/1.1 Fredoka,"Noto Sans TC",sans-serif;margin:6px 0}
+.intro p{color:var(--soft);margin:8px auto 20px;max-width:440px}
+.intro label{display:block;font-weight:700;text-align:left;max-width:340px;margin:0 auto 6px}
+.intro input{display:block;width:100%;max-width:340px;margin:0 auto 18px;font:16px "Noto Sans TC",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--tile);background:var(--tile);color:var(--ink)}
+.cert{width:100%;max-width:600px;border-radius:12px;display:block;margin:14px auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.miss{list-style:none;padding:0;margin:16px auto;max-width:420px;text-align:left}
+.miss li{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--tile)}
+.miss b{font:600 20px Fredoka,sans-serif}
+.qr{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px;z-index:9}
+.qr>div{background:#fff;color:#18302d;border-radius:20px;padding:28px;text-align:center;max-width:94vw}
+.qr #qrc{display:grid;place-items:center;margin:14px 0}
+.qr #qrc img,.qr #qrc canvas{width:min(70vmin,420px)!important;height:auto!important}
+</style>
+<main>
+  <div class="stats" id="stats" hidden>
+    <span class="pill">第 <b id="qn">1</b> / <span id="qt">15</span> 題</span>
+    <span class="pill">答對 <b id="sc">0</b></span>
+    <span class="pill">連續 <b id="st">0</b></span>
+  </div>
+  <div class="bar" id="barw" hidden><i id="pb"></i></div>
+  <section class="card" id="card" aria-live="polite">
+    <div class="intro">
+      <span class="tag">Lesson 5 · Home Again · 15 個單字</span>
+      <h2>單字填字母挑戰</h2>
+      <p>看中文意思，填入英文單字缺少的兩個字母。每題有兩次機會，答錯的字會在最後再考一次。完成後會得到你的得分證書。</p>
+      <label for="nm">你的名字（會寫在證書上）</label>
+      <input id="nm" maxlength="20" autocomplete="off" placeholder="例如：王小明">
+      <label for="cl">班級座號（可不填）</label>
+      <input id="cl" maxlength="20" autocomplete="off" placeholder="例如：101-23">
+      <div class="acts"><button class="go" id="go" type="button">開始挑戰</button></div>
+    </div>
+  </section>
+  <p class="tip" id="tip" hidden>填入兩個缺少的字母，按 Enter 或「檢查」。</p>
+</main>
+<div class="qr" id="qr" hidden><div><b style="font-size:22px">掃描 QR Code 進入遊戲</b><div id="qrc"></div><button class="go" id="qrx" type="button">關閉</button></div></div>
+
+<script>
+{
+const GAME_URL='https://changjenhsin0602.github.io/grade10-english/B1/L5-spelling/';
+const W=[
+["difficulty","n.","困難"],["otherwise","adv.","否則；不然"],["aware","adj.","知道的；意識到的"],["eventually","adv.","終於；最後"],["confirm","vt.","確認"],["scared","adj.","害怕的"],["approach","vi.","靠近；接近"],["shelter","n.","收容避難所"],["crowded","adj.","擁擠的"],["forever","adv.","永遠"],["terrified","adj.","受到驚嚇的"],["exhausted","adj.","精疲力竭的"],["awake","vi. / vt.","醒來；喚醒"],["adopt","vt.","領養"],["blessing","n.","幸運的事"]
+].map(([w,p,z])=>({w,p,z}));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=$('card');
+let who='',cls='',queue=[],total=0,done=0,score=0,streak=0,best=0,missed=[],cur=null,blanks=[],tries=0,locked=false,retried=new Set(),firstRound=true;
+
+/* ---------- audio ---------- */
+let ac=null,master=null,musicOn=false,musicTimer=null,step=0;
+function initAudio(){
+  if(ac) return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);}catch(e){ac=null}
+}
+function tone(f,t,d,type,vol){
+  if(!ac) return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);
+}
+const N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,G5:784,C3:130.8,A2:110,F2:87.3,G2:98};
+const prog=[["C3",["C5","E5","G4","E5","D5","C5","G4","E4"]],["A2",["A4","C5","E5","C5","A4","G4","E4","G4"]],["F2",["F4","A4","C5","A4","D5","C5","A4","F4"]],["G2",["G4","B4","D5","G5","D5","B4","G4","D4"]]];
+const BEAT=.24;
+function schedule(){
+  if(!ac||!musicOn) return;
+  const t0=ac.currentTime+.05;
+  for(let k=0;k<8;k++){
+    const s=(step+k)%32,ch=prog[s>>3],i=s&7,t=t0+k*BEAT;
+    if(i%4===0) tone(N[ch[0]],t,BEAT*3.6,'triangle',.11);
+    tone(N[ch[1][i]],t,BEAT*.9,'square',.025);
+  }
+  step=(step+8)%32;
+}
+function setMusic(on){
+  musicOn=on;$('mus').textContent='音樂：'+(on?'開':'關');$('mus').setAttribute('aria-pressed',on);
+  clearInterval(musicTimer);
+  if(on){initAudio();if(ac&&ac.state==='suspended') ac.resume();schedule();musicTimer=setInterval(schedule,8*BEAT*1000);}
+}
+function sfx(kind){
+  initAudio();if(!ac) return;const t=ac.currentTime+.01;
+  if(kind==='ok'){tone(N.E5,t,.15,'triangle',.18);tone(N.G5,t+.09,.25,'triangle',.18)}
+  else if(kind==='bad'){tone(220,t,.18,'sawtooth',.06);tone(180,t+.12,.25,'sawtooth',.06)}
+  else if(kind==='win'){[N.C5,N.E5,N.G5,N.C5*2].forEach((f,i)=>tone(f,t+i*.12,.35,'triangle',.18))}
+}
+$('mus').onclick=()=>setMusic(!musicOn);
+
+/* ---------- game ---------- */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickBlanks=w=>shuf([...w].map((_,i)=>i)).slice(0,2).sort((a,b)=>a-b);
+
+$('go').onclick=()=>{
+  who=$('nm').value.trim();cls=$('cl').value.trim();
+  if(!who){$('nm').focus();$('nm').placeholder='請先輸入名字';return;}
+  initAudio();setMusic(true);
+  ['stats','barw','tip'].forEach(id=>$(id).hidden=false);
+  start(W,true);
+};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('cl').focus()});
+$('cl').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+
+function start(list,full){
+  firstRound=full;queue=shuf(list);total=queue.length;done=0;score=0;streak=0;best=0;missed=[];retried=new Set();
+  $('qt').textContent=total;next();
+}
+function stats(){
+  $('qn').textContent=Math.min(done+1,total);$('sc').textContent=score;$('st').textContent=streak;
+  $('pb').style.width=(done/total*100)+'%';
+}
+function next(){
+  if(!queue.length) return end();
+  cur=queue.shift();blanks=pickBlanks(cur.w);tries=0;locked=false;stats();
+  const cells=[...cur.w].map((c,i)=>blanks.includes(i)
+    ?`<input maxlength="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="第 ${i+1} 個字母" data-i="${i}">`
+    :`<span class="l">${c}</span>`).join('');
+  card.innerHTML=`<span class="tag">Lesson 5${retried.has(cur.w)?' · 再試一次':''}</span>
+    <div class="zh">${cur.z}</div><div class="pos">${cur.p}　${cur.w.length} 個字母</div>
+    <div class="word" style="--n:${cur.w.length}">${cells}</div>
+    <div class="msg" id="msg"></div>
+    <div class="acts"><button class="ghost" id="say" type="button">聽發音</button><button class="go" id="chk" type="button">檢查</button></div>`;
+  const ins=[...card.querySelectorAll('input')];
+  ins.forEach((inp,k)=>{
+    inp.addEventListener('input',()=>{
+      inp.value=inp.value.replace(/[^a-z]/gi,'').slice(-1).toLowerCase();
+      inp.classList.remove('bad');
+      if(inp.value&&ins[k+1]) ins[k+1].focus();
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){e.preventDefault();act();}
+      if(e.key==='Backspace'&&!inp.value&&ins[k-1]) ins[k-1].focus();
+    });
+  });
+  $('chk').onclick=act;$('say').onclick=say;
+  ins[0].focus();
+}
+function say(){
+  try{const u=new SpeechSynthesisUtterance(cur.w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+  catch(e){}
+}
+function act(){
+  if(locked) return next();
+  const ins=[...card.querySelectorAll('input')],msg=$('msg');
+  if(ins.some(i=>!i.value)){msg.className='msg bad';msg.textContent='兩格都要填喔！';ins.find(i=>!i.value).focus();return;}
+  const right=ins.every(i=>i.value===cur.w[+i.dataset.i]);
+  if(right){
+    ins.forEach(i=>{i.classList.add('ok');i.readOnly=true});
+    if(!retried.has(cur.w)){score++;streak++;best=Math.max(best,streak);}
+    msg.className='msg ok';msg.textContent=['答對了！','很棒！','完全正確！','太強了！'][Math.random()*4|0]+'　'+cur.w;
+    sfx('ok');finish();
+  }else{
+    tries++;streak=0;stats();sfx('bad');
+    ins.forEach(i=>{if(i.value!==cur.w[+i.dataset.i]) i.classList.add('bad')});
+    const wd=card.querySelector('.word');wd.classList.remove('shake');void wd.offsetWidth;wd.classList.add('shake');
+    if(tries<2){
+      msg.className='msg bad';msg.textContent='再想想，還有一次機會';
+      const b=ins.find(i=>i.classList.contains('bad'));b.select();b.focus();
+    }else{
+      ins.forEach(i=>{i.value=cur.w[+i.dataset.i];i.className='show';i.readOnly=true});
+      msg.className='msg bad';msg.textContent='正確答案是 '+cur.w+'，等一下會再考一次';
+      if(!missed.includes(cur)) missed.push(cur);
+      if(!retried.has(cur.w)){retried.add(cur.w);queue.push(cur);total++;$('qt').textContent=total;}
+      finish();
+    }
+  }
+}
+function finish(){
+  locked=true;done++;stats();
+  const b=$('chk');b.textContent=queue.length?'下一題':'看成績';b.focus();
+  setTimeout(say,350);
+}
+function today(){const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
+
+async function drawCert(n){
+  const pct=Math.round(score/n*100),stars=pct===100?3:pct>=80?2:pct>=60?1:0;
+  try{await Promise.all(['700 40px Fredoka','900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'證書明完成第五課個單字填字母挑戰正確率最高連續答對題年月日班級'+who+cls)));}catch(e){}
+  const c=document.createElement('canvas');c.width=1200;c.height=850;const x=c.getContext('2d');
+  const TC='"Noto Sans TC",sans-serif',FR='Fredoka,"Noto Sans TC",sans-serif';
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  x.fillStyle='#0f5c55';x.fillRect(0,0,1200,850);
+  x.fillStyle='#fffdf6';rr(36,36,1128,778,28);x.fill();
+  x.strokeStyle='#ffc93c';x.lineWidth=10;rr(62,62,1076,726,20);x.stroke();
+  x.strokeStyle='#0f5c55';x.lineWidth=2;rr(80,80,1040,690,14);x.stroke();
+  const paw=(px,py,s,a)=>{x.save();x.translate(px,py);x.rotate(a);x.fillStyle='rgba(15,92,85,.12)';x.beginPath();x.ellipse(0,0,22*s,18*s,0,0,7);x.fill();[[-22,-26],[-8,-36],[8,-36],[22,-26]].forEach(([u,v])=>{x.beginPath();x.ellipse(u*s,v*s,7*s,9*s,0,0,7);x.fill()});x.restore()};
+  paw(170,690,1.3,-.4);paw(245,610,1.1,-.2);paw(1030,200,1.3,.4);paw(955,140,1,.3);
+  x.textAlign='center';x.fillStyle='#0f5c55';
+  x.font=`700 30px ${FR}`;x.fillText('B1 Lesson 5 · Home Again',600,160);
+  x.fillStyle='#18302d';x.font=`900 72px ${TC}`;x.fillText('單字挑戰證書',600,250);
+  x.fillStyle='#5c716d';x.font=`500 28px ${TC}`;x.fillText('茲證明',600,315);
+  x.fillStyle='#18302d';x.font=`900 64px ${TC}`;
+  let fs=64;while(x.measureText(who).width>760&&fs>30){fs-=4;x.font=`900 ${fs}px ${TC}`}
+  x.fillText(who,600,395);
+  const tw=Math.max(260,x.measureText(who).width+60);x.strokeStyle='#ffc93c';x.lineWidth=5;x.beginPath();x.moveTo(600-tw/2,415);x.lineTo(600+tw/2,415);x.stroke();
+  const y0=cls?30:0;
+  if(cls){x.fillStyle='#5c716d';x.font=`500 26px ${TC}`;x.fillText(cls,600,455);}
+  x.fillStyle='#5c716d';x.font=`500 28px ${TC}`;x.fillText('完成第五課 15 個單字填字母挑戰，第一次作答答對',600,475+y0);
+  x.fillStyle='#2fb36d';x.font=`700 110px ${FR}`;x.fillText(`${score} / ${n}`,600,590+y0);
+  for(let i=0;i<3;i++){const cx=520+i*80,cy=650+y0;x.fillStyle=i<stars?'#ffc93c':'#e4dfcf';x.beginPath();for(let k=0;k<10;k++){const r=k%2?14:32,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill();}
+  x.fillStyle='#18302d';x.font=`700 26px ${TC}`;
+  x.textAlign='left';x.fillText(`正確率 ${pct}%　最高連續答對 ${best} 題`,120,750);
+  x.textAlign='right';x.fillText(today(),1080,750);
+  return c.toDataURL('image/png');
+}
+
+async function end(){
+  const n=total-retried.size,pct=Math.round(score/n*100);
+  $('pb').style.width='100%';sfx('win');
+  const m=[...missed];
+  card.innerHTML=`<div class="end"><span class="tag">Lesson 5 · Home Again</span>
+    <h2>${firstRound?(pct===100?'全對！太厲害了！':pct>=80?'很不錯！':'繼續加油！'):'錯字練習完成！'}</h2>
+    ${firstRound?'<div id="cw" class="pos">證書製作中…</div>':`<div class="pos">這一輪第一次就答對 ${score} / ${n}</div>`}
+    ${m.length?`<div class="pos" style="margin:18px 0 0">要再多看幾次的字</div><ul class="miss">${m.map(w=>`<li><b>${w.w}</b><span>${w.p} ${w.z}</span></li>`).join('')}</ul>`:''}
+    <div class="acts">${m.length?'<button class="go" id="rm" type="button">只練錯的字</button>':''}<button class="${m.length?'ghost':'go'}" id="ra" type="button">整課再玩一次</button></div></div>`;
+  if($('rm')) $('rm').onclick=()=>start(m,false);
+  $('ra').onclick=()=>start(W,true);
+  if(firstRound){
+    try{
+      const url=await drawCert(n);
+      $('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的單字挑戰證書，得分 ${score} / ${n}" src="${url}"><div class="pos" style="font-size:15px">長按（手機）或按右鍵（電腦）圖片即可儲存，也可以截圖給老師</div>`;
+    }catch(e){$('cw').textContent=`${who}　得分 ${score} / ${n}（${today()}）`;}
+  }
+}
+
+/* ---------- QR for teacher ---------- */
+if(GAME_URL){
+  $('qrb').hidden=false;
+  let made=false;
+  $('qrb').onclick=()=>{
+    $('qr').hidden=false;
+    if(made) return;
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload=()=>{new QRCode($('qrc'),{text:GAME_URL,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});made=true;};
+    s.onerror=()=>{$('qrc').textContent=GAME_URL};
+    document.body.appendChild(s);
+  };
+  $('qrx').onclick=()=>$('qr').hidden=true;
+}
+$('nm').focus();
+}
+</script>
+</body>
+</html>
