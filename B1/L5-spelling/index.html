@@ -308,7 +308,7 @@ async function end(){
   if(firstRound){
     try{
       const url=await drawCert(n);
-      $('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的單字挑戰證書，得分 ${score} / ${n}" src="${url}"><div class="pos" style="font-size:15px">長按（手機）或按右鍵（電腦）圖片即可儲存，也可以截圖給老師</div>`;
+      $('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的單字挑戰證書，得分 ${score} / ${n}" src="${url}"><div class="pos" style="font-size:15px">請截圖保存證書，交給老師</div>`;
     }catch(e){$('cw').textContent=`${who}　得分 ${score} / ${n}（${today()}）`;}
   }
 }
