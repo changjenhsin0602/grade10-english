@@ -93,7 +93,7 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
       <div class="acts"><button class="go" id="go" type="button">開始挑戰</button></div>
     </div>
   </section>
-  <p class="tip" id="tip" hidden>填入兩個缺少的字母，按 Enter 或「檢查」。</p>
+  <p class="tip" id="tip" hidden>填完兩格會自動檢查，答對自動跳下一題。</p>
 </main>
 <div class="qr" id="qr" hidden><div><b style="font-size:22px">掃描 QR Code 進入遊戲</b><div id="qrc"></div><button class="go" id="qrx" type="button">關閉</button></div></div>
 
@@ -110,7 +110,7 @@ const card=$('card');
 let who='',cls='',queue=[],total=0,done=0,score=0,streak=0,best=0,missed=[],cur=null,blanks=[],tries=0,locked=false,retried=new Set(),firstRound=true;
 
 /* ---------- audio ---------- */
-let ac=null,master=null,musicOn=false,musicTimer=null,step=0;
+let autoT=null,ac=null,master=null,musicOn=false,musicTimer=null,step=0;
 function initAudio(){
   if(ac) return;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);}catch(e){ac=null}
@@ -124,14 +124,41 @@ function tone(f,t,d,type,vol){
 }
 const N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,G5:784,C3:130.8,A2:110,F2:87.3,G2:98};
 const prog=[["C3",["C5","E5","G4","E5","D5","C5","G4","E4"]],["A2",["A4","C5","E5","C5","A4","G4","E4","G4"]],["F2",["F4","A4","C5","A4","D5","C5","A4","F4"]],["G2",["G4","B4","D5","G5","D5","B4","G4","D4"]]];
-const BEAT=.24;
+const BEAT=.15; // 8th notes ≈ 200 BPM
+let noiseBuf=null;
+function noise(t,d,vol,hp){
+  if(!ac) return;
+  if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02);
+}
+function kick(t,vol){
+  if(!ac) return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.38);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.4);
+}
+function tom(t,f,vol){
+  if(!ac) return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.25);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.32);
+}
 function schedule(){
   if(!ac||!musicOn) return;
   const t0=ac.currentTime+.05;
   for(let k=0;k<8;k++){
     const s=(step+k)%32,ch=prog[s>>3],i=s&7,t=t0+k*BEAT;
-    if(i%4===0) tone(N[ch[0]],t,BEAT*3.6,'triangle',.11);
-    tone(N[ch[1][i]],t,BEAT*.9,'square',.025);
+    if(i%2===0) kick(t,.9);                     // big drum on every beat
+    if(i===2||i===6) noise(t,.18,.35,1200);     // snare on 2 and 4
+    noise(t,.04,i%2?.12:.07,7000);              // hi-hat every 8th
+    if(s===31){tom(t,200,.6);tom(t+BEAT/2,140,.6)} // fill at loop end
+    if(i%4===0) tone(N[ch[0]],t,BEAT*3.6,'triangle',.12);
+    tone(N[ch[1][i]],t,BEAT*.8,'square',.02);
   }
   step=(step+8)%32;
 }
@@ -171,6 +198,7 @@ function stats(){
   $('pb').style.width=(done/total*100)+'%';
 }
 function next(){
+  clearTimeout(autoT);
   if(!queue.length) return end();
   cur=queue.shift();blanks=pickBlanks(cur.w);tries=0;locked=false;stats();
   const cells=[...cur.w].map((c,i)=>blanks.includes(i)
@@ -187,6 +215,7 @@ function next(){
       inp.value=inp.value.replace(/[^a-z]/gi,'').slice(-1).toLowerCase();
       inp.classList.remove('bad');
       if(inp.value&&ins[k+1]) ins[k+1].focus();
+      if(inp.value&&ins.every(x=>x.value)) act();
     });
     inp.addEventListener('keydown',e=>{
       if(e.key==='Enter'){e.preventDefault();act();}
@@ -210,13 +239,14 @@ function act(){
     if(!retried.has(cur.w)){score++;streak++;best=Math.max(best,streak);}
     msg.className='msg ok';msg.textContent=['答對了！','很棒！','完全正確！','太強了！'][Math.random()*4|0]+'　'+cur.w;
     sfx('ok');finish();
+    clearTimeout(autoT);autoT=setTimeout(()=>{if(locked) next()},1100);
   }else{
     tries++;streak=0;stats();sfx('bad');
     ins.forEach(i=>{if(i.value!==cur.w[+i.dataset.i]) i.classList.add('bad')});
     const wd=card.querySelector('.word');wd.classList.remove('shake');void wd.offsetWidth;wd.classList.add('shake');
     if(tries<2){
-      msg.className='msg bad';msg.textContent='再想想，還有一次機會';
-      const b=ins.find(i=>i.classList.contains('bad'));b.select();b.focus();
+      msg.className='msg bad';msg.textContent='再想想，還有一次機會（紅框重填）';
+      const bads=ins.filter(i=>i.classList.contains('bad'));bads.forEach(i=>i.value='');bads[0].focus();
     }else{
       ins.forEach(i=>{i.value=cur.w[+i.dataset.i];i.className='show';i.readOnly=true});
       msg.className='msg bad';msg.textContent='正確答案是 '+cur.w+'，等一下會再考一次';
