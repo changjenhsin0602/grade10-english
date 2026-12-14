@@ -265,16 +265,18 @@ function today(){const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth(
 
 async function drawCert(n){
   const pct=Math.round(score/n*100),stars=pct===100?3:pct>=80?2:pct>=60?1:0;
-  try{await Promise.all(['700 40px Fredoka','900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'證書明完成第五課個單字填字母挑戰正確率最高連續答對題年月日班級'+who+cls)));}catch(e){}
-  const c=document.createElement('canvas');c.width=1200;c.height=850;const x=c.getContext('2d');
+  try{await Promise.all(['700 40px Fredoka','900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'證書明完成第五課個單字填字母挑戰正確率最高連續答對題年月日班級還要加強的全部沒有困難否則不然知道意識到終於最後確認害怕靠近接收容避難所擁擠永遠受驚嚇精疲力竭醒來喚領養幸運事'+who+cls)));}catch(e){}
+  const y0=cls?30:0,miss=[...missed],cols=3,rows=Math.ceil(miss.length/cols);
+  const secY=725+y0,ext=miss.length?70+rows*78:60,footY=secY+ext+50,H=footY+100;
+  const c=document.createElement('canvas');c.width=1200;c.height=H;const x=c.getContext('2d');
   const TC='"Noto Sans TC",sans-serif',FR='Fredoka,"Noto Sans TC",sans-serif';
   const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-  x.fillStyle='#0f5c55';x.fillRect(0,0,1200,850);
-  x.fillStyle='#fffdf6';rr(36,36,1128,778,28);x.fill();
-  x.strokeStyle='#ffc93c';x.lineWidth=10;rr(62,62,1076,726,20);x.stroke();
-  x.strokeStyle='#0f5c55';x.lineWidth=2;rr(80,80,1040,690,14);x.stroke();
+  x.fillStyle='#0f5c55';x.fillRect(0,0,1200,H);
+  x.fillStyle='#fffdf6';rr(36,36,1128,H-72,28);x.fill();
+  x.strokeStyle='#ffc93c';x.lineWidth=10;rr(62,62,1076,H-124,20);x.stroke();
+  x.strokeStyle='#0f5c55';x.lineWidth=2;rr(80,80,1040,H-160,14);x.stroke();
   const paw=(px,py,s,a)=>{x.save();x.translate(px,py);x.rotate(a);x.fillStyle='rgba(15,92,85,.12)';x.beginPath();x.ellipse(0,0,22*s,18*s,0,0,7);x.fill();[[-22,-26],[-8,-36],[8,-36],[22,-26]].forEach(([u,v])=>{x.beginPath();x.ellipse(u*s,v*s,7*s,9*s,0,0,7);x.fill()});x.restore()};
-  paw(170,690,1.3,-.4);paw(245,610,1.1,-.2);paw(1030,200,1.3,.4);paw(955,140,1,.3);
+  paw(170,620,1.3,-.4);paw(245,540,1.1,-.2);paw(1030,200,1.3,.4);paw(955,140,1,.3);
   x.textAlign='center';x.fillStyle='#0f5c55';
   x.font=`700 30px ${FR}`;x.fillText('B1 Lesson 5 · Home Again',600,160);
   x.fillStyle='#18302d';x.font=`900 72px ${TC}`;x.fillText('單字挑戰證書',600,250);
@@ -283,14 +285,27 @@ async function drawCert(n){
   let fs=64;while(x.measureText(who).width>760&&fs>30){fs-=4;x.font=`900 ${fs}px ${TC}`}
   x.fillText(who,600,395);
   const tw=Math.max(260,x.measureText(who).width+60);x.strokeStyle='#ffc93c';x.lineWidth=5;x.beginPath();x.moveTo(600-tw/2,415);x.lineTo(600+tw/2,415);x.stroke();
-  const y0=cls?30:0;
   if(cls){x.fillStyle='#5c716d';x.font=`500 26px ${TC}`;x.fillText(cls,600,455);}
   x.fillStyle='#5c716d';x.font=`500 28px ${TC}`;x.fillText('完成第五課 15 個單字填字母挑戰，第一次作答答對',600,475+y0);
   x.fillStyle='#2fb36d';x.font=`700 110px ${FR}`;x.fillText(`${score} / ${n}`,600,590+y0);
   for(let i=0;i<3;i++){const cx=520+i*80,cy=650+y0;x.fillStyle=i<stars?'#ffc93c':'#e4dfcf';x.beginPath();for(let k=0;k<10;k++){const r=k%2?14:32,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill();}
+  // missed-words section
+  x.strokeStyle='#e4dfcf';x.lineWidth=2;x.beginPath();x.moveTo(120,secY);x.lineTo(1080,secY);x.stroke();
+  if(miss.length){
+    x.fillStyle='#ef5b4c';x.font=`900 30px ${TC}`;x.fillText(`還要加強的單字（${miss.length} 個）`,600,secY+48);
+    const cw=960/cols;
+    miss.forEach((m,i)=>{
+      const cx=120+cw*(i%cols)+cw/2,cy=secY+70+Math.floor(i/cols)*78;
+      x.fillStyle='#fdecea';rr(cx-cw/2+8,cy,cw-16,66,12);x.fill();
+      x.fillStyle='#18302d';x.font=`700 28px ${FR}`;x.fillText(m.w,cx,cy+30);
+      x.fillStyle='#5c716d';x.font=`500 19px ${TC}`;x.fillText(`${m.p} ${m.z}`,cx,cy+56);
+    });
+  }else{
+    x.fillStyle='#2fb36d';x.font=`900 30px ${TC}`;x.fillText('全部第一次就答對，沒有要加強的字！',600,secY+48);
+  }
   x.fillStyle='#18302d';x.font=`700 26px ${TC}`;
-  x.textAlign='left';x.fillText(`正確率 ${pct}%　最高連續答對 ${best} 題`,120,750);
-  x.textAlign='right';x.fillText(today(),1080,750);
+  x.textAlign='left';x.fillText(`正確率 ${pct}%　最高連續答對 ${best} 題`,120,footY);
+  x.textAlign='right';x.fillText(today(),1080,footY);
   return c.toDataURL('image/png');
 }
 
