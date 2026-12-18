@@ -11,3 +11,4 @@
 | --- | --- | --- | --- |
 | B1 | L3–L4 | 單字片語挑戰（中英四選一） | https://changjenhsin0602.github.io/grade10-english/B1/L3-L4-words-phrases/ |
 | B1 | L5 | 單字填字母（含得分證書） | https://changjenhsin0602.github.io/grade10-english/B1/L5-spelling/ |
+| B1 | L5 | 單字打地鼠（兩關，含得分證書） | https://changjenhsin0602.github.io/grade10-english/B1/L5-whack-a-mole/ |
