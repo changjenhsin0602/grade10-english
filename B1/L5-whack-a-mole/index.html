@@ -94,14 +94,14 @@ main{max-width:720px;margin:0 auto;padding:4px 16px 40px}
     <span class="pill">連擊 <b id="cb">0</b></span>
   </div>
   <div id="play" hidden>
-    <div class="prompt"><small>打中這個意思的地鼠！</small><div class="zh" id="zh"></div><div class="pos" id="pos"></div><div class="timer"><i id="tm"></i></div></div>
+    <div class="prompt"><small>打中這個意思的地鼠 <b>兩次</b>！　<span id="hc" style="color:#e0571f;font-size:18px;letter-spacing:2px">○○</span></small><div class="zh" id="zh"></div><div class="pos" id="pos"></div><div class="timer"><i id="tm"></i></div></div>
     <div class="msg" id="msg" aria-live="polite"></div>
     <div class="field" id="field"></div>
   </div>
   <section class="panel" id="panel">
     <span class="tag">Lesson 5 · Home Again · 15 個單字</span>
     <h2>單字打地鼠</h2>
-    <p>上方會出現中文意思，地鼠會舉著英文單字冒出來，快打中正確的那一隻！打錯或來不及的字，會在這一關最後再出現一次。</p>
+    <p>上方會出現中文意思，地鼠會舉著英文單字冒出來，正確的地鼠要打中兩次才會換下一題！打錯或來不及的字，會在這一關最後再出現一次。</p>
     <div class="levels"><div><b>第一關</b>8 個單字</div><div><b>第二關</b>7 個單字・地鼠更快</div></div>
     <label for="nm">你的名字（會寫在證書上）</label>
     <input id="nm" maxlength="20" autocomplete="off" placeholder="例如：王小明">
@@ -119,11 +119,11 @@ const W=[
 ["difficulty","n.","困難"],["otherwise","adv.","否則；不然"],["aware","adj.","知道的；意識到的"],["eventually","adv.","終於；最後"],["confirm","vt.","確認"],["scared","adj.","害怕的"],["approach","vi.","靠近；接近"],["shelter","n.","收容避難所"],
 ["crowded","adj.","擁擠的"],["forever","adv.","永遠"],["terrified","adj.","受到驚嚇的"],["exhausted","adj.","精疲力竭的"],["awake","vi. / vt.","醒來；喚醒"],["adopt","vt.","領養"],["blessing","n.","幸運的事"]
 ].map(([w,p,z],i)=>({w,p,z,lv:i<8?1:2}));
-const LV={1:{name:'第一關',stay:1800,every:750,max:3,time:10000},2:{name:'第二關',stay:1300,every:560,max:4,time:8000},0:{name:'錯字練習',stay:1800,every:750,max:3,time:10000}};
+const LV={1:{name:'第一關',stay:1800,every:750,max:3,time:15000},2:{name:'第二關',stay:1300,every:560,max:4,time:12000},0:{name:'錯字練習',stay:1800,every:750,max:3,time:15000}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let who='',cls='',level=1,queue=[],total=0,done=0,score=0,combo=0,best=0,first=0,missed=[],retried=new Set(),cur=null,clean=true,busy=false,spawnT=null,qT=null,tStart=0,raf=0,sinceTarget=0;
+let who='',cls='',level=1,queue=[],total=0,done=0,score=0,combo=0,best=0,first=0,missed=[],retried=new Set(),cur=null,hits=0,clean=true,busy=false,spawnT=null,qT=null,tStart=0,raf=0,sinceTarget=0;
 
 /* ---------- audio: fast drum beat ---------- */
 let ac=null,master=null,musicOn=false,musicTimer=null,step=0,noiseBuf=null;
@@ -211,7 +211,7 @@ function startLevel(lv,list){
 function next(){
   clearField();cancelAnimationFrame(raf);clearTimeout(qT);
   if(!queue.length) return levelDone();
-  cur=queue.shift();clean=true;busy=false;sinceTarget=2;
+  cur=queue.shift();clean=true;hits=0;$('hc').textContent='○○';busy=false;sinceTarget=2;
   $('zh').textContent=cur.z;$('pos').textContent=cur.p+(retried.has(cur.w)?'　（再試一次）':'');$('msg').textContent='';
   stats();tStart=performance.now();tick();qT=setTimeout(timeout,LV[level].time);
   setTimeout(spawn,150);
@@ -225,9 +225,11 @@ function markMiss(){
 function hit(i){
   const h=holes[i];if(busy||!h.word||h.el.classList.contains('hit')) return;
   if(h.word===cur){
-    busy=true;clearTimeout(qT);h.el.classList.add('hit');clearTimeout(h.t);
+    h.el.classList.add('hit');clearTimeout(h.t);
     const bk=h.el.parentNode.querySelector('.bonk');bk.classList.remove('go');void bk.offsetWidth;bk.classList.add('go');
-    sfx('ok');say(cur.w);
+    sfx('ok');say(cur.w);hits++;$('hc').textContent='●'.repeat(hits)+'○'.repeat(2-hits);
+    if(hits<2){setTimeout(()=>down(i),380);sinceTarget=1;$('msg').textContent='打中了！再找一次 '+cur.w;return}
+    busy=true;clearTimeout(qT);
     if(clean){combo++;best=Math.max(best,combo);score+=10+Math.min(combo-1,10)*2;if(!retried.has(cur.w))first++}
     $('msg').textContent=['打中了！','漂亮！','神準！','太快了吧！'][Math.random()*4|0]+'　'+cur.w;
     done++;stats();setTimeout(next,900);
