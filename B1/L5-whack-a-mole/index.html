@@ -90,7 +90,7 @@ main{max-width:720px;margin:0 auto;padding:4px 16px 40px}
   <div class="stats" id="stats" hidden>
     <span class="pill" id="lv">第一關</span>
     <span class="pill">第 <b id="qn">1</b> / <span id="qt">8</span> 題</span>
-    <span class="pill">分數 <b id="sc">0</b></span>
+    <span class="pill">積分 <b id="sc">0</b></span>
     <span class="pill">連擊 <b id="cb">0</b></span>
   </div>
   <div id="play" hidden>
@@ -132,14 +132,25 @@ function tone(f,t,d,type,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.c
 function noise(t,d,vol,hp){if(!ac)return;if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)}
 function kick(t,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
 function tom(t,f,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.25);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.32)}
-const N={C3:130.8,D3:146.8,E3:164.8,G3:196,A3:220,A2:110,F2:87.3,G2:98,C4:261.6,D4:293.7,E4:329.6,G4:392,A4:440,C5:523.3,D5:587.3,E5:659.3,G5:784};
-const prog=[["C3",["C5","G4","E5","G4","D5","G4","C5","E4"]],["A2",["A4","E4","C5","E4","A4","C5","E5","C5"]],["F2",["A4","C4","D5","C5","A4","G4","E4","G4"]],["G2",["G4","D4","G4","A4","D5","C5","D5","G5"]]];
-const BEAT=.14;
-function schedule(){if(!ac||!musicOn)return;const t0=ac.currentTime+.05;for(let k=0;k<8;k++){const s=(step+k)%32,ch=prog[s>>3],i=s&7,t=t0+k*BEAT;
-  if(i%2===0)kick(t,.9);if(i===2||i===6)noise(t,.18,.35,1200);noise(t,.04,i%2?.12:.07,7000);
-  if(s===31){tom(t,220,.6);tom(t+BEAT/2,150,.6)}
-  if(i%4===0)tone(N[ch[0]],t,BEAT*3.6,'triangle',.12);tone(N[ch[1][i]],t,BEAT*.8,'square',.02)}step=(step+8)%32}
-function setMusic(on){musicOn=on;$('mus').textContent='音樂：'+(on?'開':'關');$('mus').setAttribute('aria-pressed',on);clearInterval(musicTimer);if(on){initAudio();if(ac&&ac.state==='suspended')ac.resume();schedule();musicTimer=setInterval(schedule,8*BEAT*1000)}}
+const N={C3:130.8,D3:146.8,E3:164.8,G3:196,A3:220,A2:110,F2:87.3,G2:98,E2:82.4,C4:261.6,D4:293.7,E4:329.6,G4:392,A4:440,C5:523.3,D5:587.3,E5:659.3,G5:784};
+// filtered synth (bass / chord stabs) — no chiptune melody
+function synth(f,t,d,vol,cut,type){if(!ac)return;const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type=type||'sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(120,cut*.3),t+d);fl.Q.value=4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+const BEAT=.125; // 16th notes ≈ 120 BPM, driving
+// 2 bars x 16 steps, A minor groove
+const KICK=[1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,1,0, 0,0,0,1];
+const SNR =[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,1];
+const BASS=[55,0,0,55, 0,0,65.4,0, 73.4,0,0,82.4, 0,98,0,0, 55,0,0,55, 0,0,65.4,0, 49,0,49,0, 0,0,0,41.2];
+const STAB=[[N.A3,N.C4,N.E4,N.G4],[N.G3,N.C4,N.D4,N.G4],[N.A3,N.C4,N.E4,N.G4],[N.E3,N.G3,N.D4,N.G4]];
+function schedule(){if(!ac||!musicOn)return;const t0=ac.currentTime+.05;
+  for(let k=0;k<16;k++){const s=(step+k)%64,i=s%32,t=t0+k*BEAT+(s%2?BEAT*.12:0); // light swing
+    if(KICK[i])kick(t,1);
+    if(SNR[i]){noise(t,.16,.32,1500);noise(t+.01,.05,.18,3000)}
+    noise(t,.03,s%4===2?.13:.06,8000);
+    if(i===30&&s>=32){tom(t,180,.5);tom(t+BEAT,130,.5)}
+    if(BASS[i])synth(BASS[i],t,BEAT*1.6,.22,900);
+    if(i%16===3||i%16===10){const ch=STAB[(s>>4)%4];ch.forEach(f=>synth(f,t,.12,.028,2200,'square'))}
+  }step=(step+16)%64}
+function setMusic(on){musicOn=on;$('mus').textContent='音樂：'+(on?'開':'關');$('mus').setAttribute('aria-pressed',on);clearInterval(musicTimer);if(on){initAudio();if(ac&&ac.state==='suspended')ac.resume();schedule();musicTimer=setInterval(schedule,16*BEAT*1000)}}
 function sfx(k){initAudio();if(!ac)return;const t=ac.currentTime+.01;
   if(k==='ok'){noise(t,.08,.5,300);tone(N.E5,t+.02,.15,'triangle',.2);tone(N.G5,t+.1,.25,'triangle',.2)}
   else if(k==='bad'){tone(220,t,.18,'sawtooth',.07);tone(170,t+.12,.25,'sawtooth',.07)}
@@ -230,7 +241,7 @@ function levelDone(){
   clearInterval(spawnT);cur=null;$('play').hidden=true;$('panel').hidden=false;
   if(level===1){
     sfx('win');
-    $('panel').innerHTML=`<span class="tag">第一關完成</span><h2>過關！</h2><p>目前分數 ${score}，第一次就打對 ${first} / 8 題。<br>第二關的地鼠會更快、更多隻，準備好了嗎？</p><div class="acts"><button class="go" id="l2" type="button">進入第二關</button></div>`;
+    $('panel').innerHTML=`<span class="tag">第一關完成</span><h2>過關！</h2><p>第一次就打對 ${first} / 8 題，遊戲積分 ${score}。<br>第二關的地鼠會更快、更多隻，準備好了嗎？</p><div class="acts"><button class="go" id="l2" type="button">進入第二關</button></div>`;
     $('l2').onclick=()=>startLevel(2,W.filter(x=>x.lv===2));$('l2').focus();
   }else end();
 }
@@ -246,7 +257,7 @@ $('cl').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
 function today(){const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
 async function drawCert(){
   const n=15,pct=Math.round(first/n*100),stars=pct===100?3:pct>=80?2:pct>=60?1:0;
-  try{await Promise.all(['700 40px Fredoka','900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'打地鼠單字挑戰證書茲證明完成第五課個兩關一次就對總分最高連擊正確率年月日還要加強的全部沒有'+who+cls+W.map(x=>x.z).join(''))))}catch(e){}
+  try{await Promise.all(['700 40px Fredoka','900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'分打地鼠單字挑戰證書茲證明完成第五課個兩關一次就對總分最高連擊正確率年月日還要加強的全部沒有'+who+cls+W.map(x=>x.z).join(''))))}catch(e){}
   const y0=cls?30:0,miss=[...missed],cols=3,rows=Math.ceil(miss.length/cols);
   const secY=725+y0,ext=miss.length?70+rows*78:60,footY=secY+ext+50,H=footY+100;
   const c=document.createElement('canvas');c.width=1200;c.height=H;const x=c.getContext('2d');
@@ -266,8 +277,8 @@ async function drawCert(){
   x.fillText(who,600,395);
   const tw=Math.max(260,x.measureText(who).width+60);x.strokeStyle='#ffc93c';x.lineWidth=5;x.beginPath();x.moveTo(600-tw/2,415);x.lineTo(600+tw/2,415);x.stroke();
   if(cls){x.fillStyle='#6d6252';x.font=`500 26px ${TC}`;x.fillText(cls,600,455)}
-  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText('完成第五課 15 個單字打地鼠兩關挑戰，第一次就打對',600,475+y0);
-  x.fillStyle='#2fb36d';x.font=`700 110px ${FR}`;x.fillText(`${first} / ${n}`,600,590+y0);
+  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText(`完成第五課 15 個單字打地鼠兩關挑戰，第一次就打對 ${first} / ${n} 題`,600,475+y0);
+  x.fillStyle='#2fb36d';x.font=`700 120px ${FR}`;const sw=x.measureText(String(pct)).width;x.fillText(String(pct),600-30,595+y0);x.font=`900 48px ${TC}`;x.textAlign='left';x.fillText('分',600-30+sw/2+12,595+y0);x.textAlign='center';
   for(let i=0;i<3;i++){const cx=520+i*80,cy=650+y0;x.fillStyle=i<stars?'#ffc93c':'#e4dfcf';x.beginPath();for(let k=0;k<10;k++){const r=k%2?14:32,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill()}
   x.strokeStyle='#e4dfcf';x.lineWidth=2;x.beginPath();x.moveTo(120,secY);x.lineTo(1080,secY);x.stroke();
   if(miss.length){
@@ -279,7 +290,7 @@ async function drawCert(){
       x.fillStyle='#6d6252';x.font=`500 19px ${TC}`;x.fillText(`${m.p} ${m.z}`,cx,cy+56)});
   }else{x.fillStyle='#2fb36d';x.font=`900 30px ${TC}`;x.fillText('全部第一次就打對，沒有要加強的字！',600,secY+48)}
   x.fillStyle='#2a2118';x.font=`700 26px ${TC}`;
-  x.textAlign='left';x.fillText(`總分 ${score}　最高連擊 ${best}　正確率 ${pct}%`,120,footY);
+  x.textAlign='left';x.fillText(`遊戲積分 ${score}　最高連擊 ${best}`,120,footY);
   x.textAlign='right';x.fillText(today(),1080,footY);
   return c.toDataURL('image/png');
 }
@@ -291,10 +302,10 @@ async function end(){
       <div class="acts">${m.length?'<button class="go" id="rm" type="button">再練一次錯字</button>':''}<button class="ghost" id="ra" type="button">兩關重新挑戰</button></div>`;
   }else{
     const pct=Math.round(first/15*100);
-    $('panel').innerHTML=`<span class="tag">兩關完成</span><h2>${pct===100?'全部打中！':pct>=80?'很厲害！':'繼續加油！'}</h2>
+    $('panel').innerHTML=`<span class="tag">兩關完成</span><h2>得分 ${pct} 分　${pct===100?'全部打中！':pct>=80?'很厲害！':'繼續加油！'}</h2>
       <div id="cw" style="color:var(--soft);font-weight:700">證書製作中…</div>
       <div class="acts">${m.length?'<button class="go" id="rm" type="button">只練錯的字</button>':''}<button class="${m.length?'ghost':'go'}" id="ra" type="button">兩關重新挑戰</button></div>`;
-    try{const url=await drawCert();$('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的打地鼠單字挑戰證書，第一次就打對 ${first} / 15" src="${url}"><p style="font-weight:700">請截圖保存證書，交給老師</p>`}
+    try{const url=await drawCert();$('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的打地鼠單字挑戰證書，得分 ${pct} 分" src="${url}"><p style="font-weight:700">請截圖保存證書，交給老師</p>`}
     catch(e){$('cw').textContent=`${who}　第一次就打對 ${first} / 15（${today()}）`}
   }
   if($('rm'))$('rm').onclick=()=>{practice=true;score=0;combo=0;const list=[...m];missed=[];startLevel(0,list)};
