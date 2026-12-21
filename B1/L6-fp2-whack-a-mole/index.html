@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>B1 L6 Focal Point 2 打地鼠</title>
+<meta name="claude:search" content="A whack-a-mole grammar review game for high school students on Book 1 Lesson 6 Focal Point 2, not only A but also B. A sentence with a blank appears at the top and moles pop out holding answer choices; the student taps the correct choice twice. Ten questions in two rounds, march music, retry of missed questions and a score certificate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd3ff,#1b2b4a);--grass:light-dark(#5cbf4a,#2f6b2a);--grass2:light-dark(#4aa83a,#25581f);--card:light-dark(#fffdf6,#1d2a22);--ink:light-dark(#2a2118,#f3efe6);--soft:light-dark(#6d6252,#b9ae9c);--acc:#ffc93c;--ok:#2fb36d;--bad:#ef5b4c;--dirt:#5a3a22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky) 0 210px,var(--grass) 210px);color:var(--ink);font:16px/1.5 Arial,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:720px;margin:0 auto;padding:16px 16px 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(24px,5vw,34px)/1.05 Arial,"Noto Sans TC",sans-serif;margin:0;color:#1a3550;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+:root[data-theme=dark] h1{color:#fff;text-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:#fff;text-shadow:none}}
+h1 span{color:#e0571f}
+.tb{display:flex;gap:8px}
+.tb button{background:rgba(255,255,255,.75);color:#1a3550;font-weight:700}
+.tb button[aria-pressed=true]{background:var(--acc)}
+</style>
+<header>
+  <h1>B1 L6 <span>not only… but also… 打地鼠</span></h1>
+  <div class="tb">
+    <button id="mus" type="button" aria-pressed="false">音樂：關</button>
+    <button id="qrb" type="button">QR Code</button>
+  </div>
+</header>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:4px 16px 40px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}
+.pill{background:rgba(255,255,255,.8);color:#1a3550;border-radius:999px;padding:3px 12px;font-size:15px}
+.pill b{font:600 19px Arial,sans-serif}
+.prompt{background:var(--card);border-radius:20px;padding:12px 16px 14px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15);position:relative}
+.prompt small{display:block;color:var(--soft);font-weight:700;font-size:14px}
+.prompt .zh{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.2}
+.prompt .pos{color:var(--soft);font:600 17px Arial,sans-serif}
+.gt{margin:8px auto 0;border-collapse:collapse;font-size:clamp(12px,3.2vw,16px)}.gt th,.gt td{border:1px solid #9aa3ae;padding:2px 7px;text-align:center}.gt th{font-weight:700}
+.timer{height:8px;background:rgba(0,0,0,.1);border-radius:9px;overflow:hidden;margin-top:8px}
+.timer i{display:block;height:100%;width:100%;background:var(--ok)}
+.msg{min-height:30px;text-align:center;font-weight:900;margin:8px 0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);font-size:18px}
+.field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,20px) clamp(6px,2vw,16px);background:repeating-linear-gradient(135deg,var(--grass) 0 18px,var(--grass2) 18px 36px);border-radius:24px;padding:clamp(12px,3vw,22px);box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.hole{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:0 0 50% 50%/0 0 30% 30%}
+.hole::after{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(#1b120b 55%,var(--dirt) 56% 72%,transparent 73%);z-index:0}
+.hole::before{content:"";position:absolute;left:0;right:0;bottom:0;height:19%;background:var(--grass);z-index:3;border-radius:50%/0 0 100% 100%;clip-path:inset(40% 0 0 0)}
+.mole{position:absolute;left:10%;right:10%;bottom:-2%;height:96%;transform:translateY(105%);transition:transform .16s ease-out,visibility 0s linear .16s;visibility:hidden;z-index:2;cursor:pointer;touch-action:manipulation}
+.mole.up{transform:translateY(0);visibility:visible;transition:transform .16s ease-out,visibility 0s}
+.mole svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%}
+.sign{position:absolute;left:-12%;right:-12%;top:2%;background:#fff6d8;border:3px solid #8a5a2b;border-radius:10px;font:700 clamp(13px,3.6vw,20px)/1.15 Arial,sans-serif;color:#2a2118;text-align:center;padding:4px 2px;box-shadow:0 3px 0 #8a5a2b;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.mole.hit .sign{background:#d9f7e5;border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.mole.no .sign{background:#ffe1dc;border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.mole.hit .eye{display:none}.mole .x{display:none}.mole.hit .x{display:inline}
+.bonk{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(0);font:700 26px Arial,sans-serif;color:#e0571f;z-index:4;pointer-events:none;text-shadow:0 2px 0 #fff}
+.bonk.go{animation:bk .5s}
+@keyframes bk{30%{transform:translate(-50%,-80%) scale(1.2)}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.panel{background:var(--card);border-radius:24px;padding:clamp(20px,5vw,36px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.panel h2{font:700 32px/1.1 Arial,"Noto Sans TC",sans-serif;margin:8px 0}
+.panel p{color:var(--soft);max-width:460px;margin:8px auto 18px}
+.tag{display:inline-block;font-weight:700;font-size:14px;background:#ffe9a8;color:#6d4a12;border-radius:999px;padding:2px 12px}
+.panel label{display:block;font-weight:700;text-align:left;max-width:340px;margin:0 auto 6px}
+.panel input{display:block;width:100%;max-width:340px;margin:0 auto 16px;font:16px "Noto Sans TC",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #e6dcc4;background:light-dark(#fff,#2a382e);color:var(--ink)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.go{background:#e0571f;color:#fff;font-weight:700;font-size:17px;padding:0 26px;box-shadow:0 4px 0 #9c3a12}
+.ghost{background:#ffe9a8;color:#6d4a12;font-weight:700}
+.levels{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 18px}
+.levels div{background:light-dark(#f5efe0,#2a382e);border-radius:14px;padding:8px 14px;font-size:14px;color:var(--soft)}
+.levels b{display:block;color:var(--ink);font-size:16px}
+.cert{width:100%;max-width:600px;border-radius:12px;display:block;margin:14px auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.miss{list-style:none;padding:0;margin:12px auto;max-width:420px;text-align:left}
+.miss li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-bottom:1px solid #eee3c8}
+.miss b{font:600 19px Arial,sans-serif}
+.qr{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px;z-index:9}
+.qr>div{background:#fff;color:#2a2118;border-radius:20px;padding:26px;text-align:center;max-width:94vw}
+.qr #qrc{display:grid;place-items:center;margin:14px 0}
+.qr #qrc img,.qr #qrc canvas{width:min(70vmin,420px)!important;height:auto!important}
+</style>
+<main>
+  <div class="stats" id="stats" hidden>
+    <span class="pill" id="lv">第一關</span>
+    <span class="pill">第 <b id="qn">1</b> / <span id="qt">8</span> 題</span>
+    <span class="pill">積分 <b id="sc">0</b></span>
+    <span class="pill">連擊 <b id="cb">0</b></span>
+  </div>
+  <div id="play" hidden>
+    <div class="prompt"><small>打中正確答案的地鼠 <b>兩次</b>！　<span id="hc" style="color:#e0571f;font-size:18px;letter-spacing:2px">○○</span></small><div class="zh" id="zh" style="font-size:clamp(19px,4.6vw,28px);font-weight:700;line-height:1.35"></div><div class="pos" id="pos"></div><table id="gt" class="gt" hidden><tr><th>Class 106</th><th>Chinese</th><th>English</th><th>Math</th><th>Art</th><th>Music</th></tr><tr><td>Lucas</td><td>A</td><td>B</td><td>C</td><td>B</td><td>C</td></tr><tr><td>Chloe</td><td>A</td><td>A</td><td>C</td><td>B</td><td>B</td></tr><tr><td>Allan</td><td>B</td><td>B</td><td>A</td><td>A</td><td>B</td></tr></table><div class="timer"><i id="tm"></i></div></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="field" id="field"></div>
+  </div>
+  <section class="panel" id="panel">
+    <span class="tag">Lesson 6 · Focal Point 2 · 10 題</span>
+    <h2>not only A but also B<br>文法打地鼠</h2>
+    <p>上方會出現一個有空格的句子，地鼠會舉著答案冒出來，正確的地鼠要打中兩次才會換下一題！打錯或來不及的題目，會在這一關最後再出現一次。</p>
+    <div class="levels"><div><b>第一關</b>Practice A・5 題</div><div><b>第二關</b>Practice B・看成績表・5 題</div></div>
+    <label for="nm">你的名字（會寫在證書上）</label>
+    <input id="nm" maxlength="20" autocomplete="off" placeholder="例如：王小明">
+    <label for="cl">班級座號（可不填）</label>
+    <input id="cl" maxlength="20" autocomplete="off" placeholder="例如：101-23">
+    <div class="acts"><button class="go" id="go" type="button">開始打地鼠</button></div>
+  </section>
+</main>
+<div class="qr" id="qr" hidden><div><b style="font-size:22px">掃描 QR Code 進入遊戲</b><div id="qrc"></div><button class="go" id="qrx" type="button">關閉</button></div></div>
+
+<script>
+{
+const GAME_URL='https://changjenhsin0602.github.io/grade10-english/B1/L6-fp2-whack-a-mole/';
+const Q=[
+["Ashley is not only pretty but also ( kindly / kindness / kind ).","kind",1],
+["My sister enjoys not only watching movies but also ( goes / going / to go ) shopping.","going",1],
+["Not only I but also Jack ( am / is / are ) a huge fan of water sports.","is",1],
+["Jimmy’s wife is not only an excellent cook but also ( famous / a famous writer / writes many novels ).","a famous writer",1],
+["Corn is grown not only in America but also ( in China / China / grown in China ).","in China",1],
+["Not only Lucas but also ( Allan / Chloe ) got a B in English.","Allan",2],
+["Lucas got a B not only ( in math / in English ) but also in art.","in English",2],
+["Chloe got an A not only in Chinese but also ( in English / in music ).","in English",2],
+["Not only ( Lucas / Chloe ) but also Allan got a B in music.","Chloe",2],
+["Not only Lucas but also Chloe ( is / are ) good at Chinese.","is",2]
+].map(([q,a,lv],i)=>{const m=q.match(/\(\s(.+?)\s\)/);return {id:'Q'+i,q,a,lv,opts:m[1].split(' / '),blank:q.replace(m[0],'______'),full:q.replace(m[0],a),w:a,p:lv===1?'Practice A':'Practice B',z:'第'+(lv===1?i+1:i-4)+'題'}});
+const W=Q;
+const LV={1:{name:'第一關',stay:2300,every:800,max:3,time:22000},2:{name:'第二關',stay:2000,every:700,max:3,time:22000},0:{name:'錯題練習',stay:2300,every:800,max:3,time:22000}};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let who='',cls='',level=1,queue=[],total=0,done=0,score=0,combo=0,best=0,first=0,missed=[],retried=new Set(),cur=null,hits=0,clean=true,busy=false,spawnT=null,qT=null,tStart=0,raf=0,sinceTarget=0;
+
+/* ---------- audio: fast drum beat ---------- */
+let ac=null,master=null,musicOn=false,musicTimer=null,step=0,noiseBuf=null;
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);}catch(e){ac=null}}
+function tone(f,t,d,type,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function noise(t,d,vol,hp){if(!ac)return;if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)}
+function kick(t,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+function tom(t,f,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.25);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.32)}
+const N={C3:130.8,D3:146.8,E3:164.8,G3:196,A3:220,A2:110,F2:87.3,G2:98,E2:82.4,C4:261.6,D4:293.7,E4:329.6,G4:392,A4:440,C5:523.3,D5:587.3,E5:659.3,G5:784};
+// filtered synth (bass / chord stabs) — no chiptune melody
+function synth(f,t,d,vol,cut,type){if(!ac)return;const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type=type||'sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(120,cut*.3),t+d);fl.Q.value=4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+const BEAT=.24; // 8th notes, march tempo ≈ 125 BPM
+const F={D3:146.8,G3:196,C3:130.8,F2:87.3,G2:98,C2:65.4,E3:164.8,A3:220,B3:246.9,C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+// 4 bars of 4/4, C – F – G – C (original march tune)
+const MEL=[["G4",2],0,["C5",2],0,["E5",2],0,["G5",1],["E5",1],
+           ["F5",2],0,["A4",2],0,["C5",2],0,["F5",1],["E5",1],
+           ["D5",2],0,["B4",2],0,["G4",2],0,["B4",1],["D5",1],
+           ["C5",2],0,["G4",1],["E4",1],["C5",3],0,0,0];
+const CH=[["C3","G2",["E4","G4","C5"]],["F2","C3",["F4","A4","C5"]],["G2","D3",["D4","G4","B4"]],["C3","G2",["E4","G4","C5"]]];
+function brass(f,t,d,vol){synth(f,t,d,vol,2600);synth(f*1.004,t,d,vol*.7,2200)}
+function schedule(){if(!ac||!musicOn)return;const t0=ac.currentTime+.05;
+  for(let k=0;k<8;k++){const s=(step+k)%32,bar=s>>3,i=s&7,t=t0+k*BEAT,ch=CH[bar];
+    // bass drum on 1 and 3, snare on 2 and 4 with a little roll, cymbal on bar 1 & 3
+    if(i===0||i===4)kick(t,1);
+    if(i===2||i===6)noise(t,.14,.3,1500);
+    if(i===7){noise(t,.06,.18,1800);noise(t+BEAT/2,.06,.22,1800)}
+    if(i===0&&bar%2===0)noise(t,.9,.12,5000);
+    if(s===31){[0,1,2,3].forEach(r=>noise(t+r*BEAT/4,.05,.15+r*.04,1600))}
+    // tuba oom-pah + chord on the off-beats
+    if(i===0)synth(F[ch[0]],t,BEAT*1.6,.26,700,'triangle');
+    if(i===4)synth(F[ch[1]],t,BEAT*1.6,.22,700,'triangle');
+    if(i===2||i===6)ch[2].forEach(n=>synth(F[n],t,BEAT*.7,.03,1800));
+    const m=MEL[s];if(m)brass(F[m[0]],t,BEAT*m[1]*.95,.05);
+  }step=(step+8)%32}
+function setMusic(on){musicOn=on;$('mus').textContent='音樂：'+(on?'開':'關');$('mus').setAttribute('aria-pressed',on);clearInterval(musicTimer);if(on){initAudio();if(ac&&ac.state==='suspended')ac.resume();schedule();musicTimer=setInterval(schedule,8*BEAT*1000)}}
+function sfx(k){initAudio();if(!ac)return;const t=ac.currentTime+.01;
+  if(k==='ok'){noise(t,.08,.5,300);tone(N.E5,t+.02,.15,'triangle',.2);tone(N.G5,t+.1,.25,'triangle',.2)}
+  else if(k==='bad'){tone(220,t,.18,'sawtooth',.07);tone(170,t+.12,.25,'sawtooth',.07)}
+  else if(k==='pop'){tone(700,t,.06,'sine',.05)}
+  else if(k==='win'){[N.C5,N.E5,N.G5,N.C5*2].forEach((f,i)=>tone(f,t+i*.12,.35,'triangle',.2))}}
+$('mus').onclick=()=>setMusic(!musicOn);
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- field ---------- */
+const MOLE=`<svg viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="70" rx="40" ry="38" fill="#8b5a33"/><ellipse cx="50" cy="78" rx="26" ry="22" fill="#c99566"/><circle cx="17" cy="38" r="9" fill="#8b5a33"/><circle cx="83" cy="38" r="9" fill="#8b5a33"/><circle cx="17" cy="38" r="4.5" fill="#e8a7a0"/><circle cx="83" cy="38" r="4.5" fill="#e8a7a0"/>
+<g class="eye"><circle cx="37" cy="48" r="5.5" fill="#1b120b"/><circle cx="63" cy="48" r="5.5" fill="#1b120b"/><circle cx="38.8" cy="46" r="1.8" fill="#fff"/><circle cx="64.8" cy="46" r="1.8" fill="#fff"/></g>
+<g class="x" stroke="#1b120b" stroke-width="3" stroke-linecap="round"><path d="M32 43l10 10M42 43l-10 10M58 43l10 10M68 43l-10 10"/></g>
+<ellipse cx="50" cy="61" rx="8" ry="6" fill="#f28c9b"/><path d="M44 70q6 5 12 0" stroke="#1b120b" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="46" y="70" width="8" height="6" rx="1.5" fill="#fff"/>
+<ellipse cx="30" cy="74" rx="8" ry="5" fill="#c99566"/><ellipse cx="70" cy="74" rx="8" ry="5" fill="#c99566"/></svg>`;
+const field=$('field');
+field.innerHTML=Array.from({length:9},(_,i)=>`<div class="hole"><div class="mole" data-h="${i}"><div class="sign"></div>${MOLE}</div><div class="bonk">BONK!</div></div>`).join('');
+const moles=[...field.querySelectorAll('.mole')];
+const holes=moles.map(m=>({el:m,word:null,t:null}));
+moles.forEach((m,i)=>m.addEventListener('pointerdown',e=>{e.preventDefault();hit(i)}));
+
+function fitSign(el){el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>10){fs-=1;el.style.fontSize=fs+'px'}}
+function pop(i,item){
+  const h=holes[i];h.word=item;h.el.classList.remove('hit','no');
+  const s=h.el.querySelector('.sign');s.textContent=item.w;h.el.classList.add('up');fitSign(s);
+  clearTimeout(h.t);h.t=setTimeout(()=>down(i),LV[level].stay*(0.85+Math.random()*.3));
+}
+function down(i){const h=holes[i];clearTimeout(h.t);h.el.classList.remove('up');h.word=null}
+function clearField(){holes.forEach((h,i)=>down(i))}
+function resetField(){holes.forEach(h=>{clearTimeout(h.t);h.word=null;h.el.style.transition='none';h.el.classList.remove('up','hit','no');void h.el.offsetWidth;h.el.style.transition=''});document.querySelectorAll('.bonk').forEach(b=>b.classList.remove('go'))}
+function spawn(){
+  if(busy||!cur) return;
+  const up=holes.filter(h=>h.word);if(up.length>=LV[level].max) return;
+  const free=holes.map((h,i)=>h.word?-1:i).filter(i=>i>=0);if(!free.length) return;
+  const i=free[Math.random()*free.length|0];
+  const targetUp=up.some(h=>h.word&&h.word.correct);
+  let item;
+  if(!targetUp&&(sinceTarget>=2||Math.random()<.45)){item={w:cur.a,correct:true};sinceTarget=0}
+  else{const pool=cur.opts.filter(o=>o!==cur.a);item={w:pool[Math.random()*pool.length|0],correct:false};sinceTarget++}
+  pop(i,item);sfx('pop');
+}
+
+/* ---------- flow ---------- */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function stats(){$('lv').textContent=LV[level].name;$('qn').textContent=Math.min(done+1,total);$('qt').textContent=total;$('sc').textContent=score;$('cb').textContent=combo}
+let practice=false;
+function startLevel(lv,list){
+  level=lv;queue=shuf(list);total=queue.length;done=0;retried=new Set();resetField();
+  $('panel').hidden=true;$('play').hidden=false;$('stats').hidden=false;
+  clearInterval(spawnT);spawnT=setInterval(spawn,LV[level].every);next();
+}
+function next(){
+  clearField();cancelAnimationFrame(raf);clearTimeout(qT);
+  if(!queue.length) return levelDone();
+  cur=queue.shift();clean=true;hits=0;$('hc').textContent='○○';busy=false;sinceTarget=2;
+  $('zh').textContent=cur.blank;$('pos').textContent=cur.p+' '+cur.z+(retried.has(cur.id)?'　（再試一次）':'');$('gt').hidden=cur.lv!==2;$('msg').textContent='';
+  stats();tStart=performance.now();tick();qT=setTimeout(timeout,LV[level].time);
+  setTimeout(spawn,150);
+}
+function tick(){const r=1-(performance.now()-tStart)/LV[level].time;const b=$('tm');b.style.width=Math.max(0,r*100)+'%';b.style.background=r<.3?'var(--bad)':r<.6?'var(--acc)':'var(--ok)';if(r>0&&!busy)raf=requestAnimationFrame(tick)}
+function markMiss(){
+  if(!practice&&!retried.has(cur.id)&&!missed.includes(cur)) missed.push(cur);
+  if(practice&&!missed.includes(cur)) missed.push(cur);
+  if(!retried.has(cur.id)){retried.add(cur.id);queue.push(cur);total++}
+}
+function hit(i){
+  const h=holes[i];if(busy||!h.word||h.el.classList.contains('hit')) return;
+  if(h.word.correct){
+    h.el.classList.add('hit');clearTimeout(h.t);
+    const bk=h.el.parentNode.querySelector('.bonk');bk.classList.remove('go');void bk.offsetWidth;bk.classList.add('go');
+    sfx('ok');say(cur.a);hits++;$('hc').textContent='●'.repeat(hits)+'○'.repeat(2-hits);
+    if(hits<2){setTimeout(()=>down(i),380);sinceTarget=1;$('msg').textContent='打中了！再找一次 '+cur.a;return}
+    busy=true;clearTimeout(qT);
+    if(clean){combo++;best=Math.max(best,combo);score+=10+Math.min(combo-1,10)*2;if(!retried.has(cur.id))first++}
+    $('msg').textContent=['打中了！','漂亮！','神準！','太快了吧！'][Math.random()*4|0]+'　'+cur.full;$('zh').textContent=cur.full;setTimeout(()=>say(cur.full),500);
+    done++;stats();setTimeout(next,2400);
+  }else{
+    h.el.classList.add('no');sfx('bad');combo=0;
+    if(clean){clean=false;markMiss()}
+    $('msg').textContent=`不對！${h.word.w} 不是答案，再看看句子`;
+    field.classList.remove('shake');void field.offsetWidth;field.classList.add('shake');stats();
+    setTimeout(()=>down(i),350);
+  }
+}
+function timeout(){
+  if(busy) return;busy=true;combo=0;
+  if(clean){clean=false;markMiss()}
+  clearField();$('msg').textContent=`時間到！答案是 ${cur.a}`;$('zh').textContent=cur.full;say(cur.full);sfx('bad');done++;stats();
+  setTimeout(next,2600);
+}
+function levelDone(){
+  clearInterval(spawnT);cur=null;resetField();$('play').hidden=true;$('panel').hidden=false;
+  if(level===1){
+    sfx('win');
+    $('panel').innerHTML=`<span class="tag">第一關完成</span><h2>過關！</h2><p>第一次就打對 ${first} / 5 題，遊戲積分 ${score}。<br>第二關要看成績表作答，地鼠也會更快，準備好了嗎？</p><div class="acts"><button class="go" id="l2" type="button">進入第二關</button></div>`;
+    $('l2').onclick=()=>startLevel(2,W.filter(x=>x.lv===2));$('l2').focus();
+  }else end();
+}
+$('go').onclick=()=>{
+  who=$('nm').value.trim();cls=$('cl').value.trim();
+  if(!who){$('nm').focus();$('nm').placeholder='請先輸入名字';return}
+  initAudio();setMusic(true);practice=false;score=0;combo=0;best=0;first=0;missed=[];
+  startLevel(1,W.filter(x=>x.lv===1));
+};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('cl').focus()});
+$('cl').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+
+function today(){const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
+async function drawCert(){
+  const n=10,pct=Math.round(first/n*100),stars=pct===100?3:pct>=80?2:pct>=60?1:0;
+  try{await Promise.all(['900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'分打地鼠文法挑戰證書茲證明第六課題完成第五課個兩關一次就對總分最高連擊正確率年月日還要加強的全部沒有'+who+cls+W.map(x=>x.z).join(''))))}catch(e){}
+  const y0=cls?30:0,miss=[...missed],cols=3,rows=Math.ceil(miss.length/cols);
+  const secY=725+y0,ext=miss.length?70+rows*78:60,footY=secY+ext+50,H=footY+100;
+  const c=document.createElement('canvas');c.width=1200;c.height=H;const x=c.getContext('2d');
+  const TC='Arial,"Noto Sans TC",sans-serif',FR='Arial,"Noto Sans TC",sans-serif';
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  x.fillStyle='#4aa83a';x.fillRect(0,0,1200,H);
+  x.fillStyle='#fffdf6';rr(36,36,1128,H-72,28);x.fill();
+  x.strokeStyle='#e0571f';x.lineWidth=10;rr(62,62,1076,H-124,20);x.stroke();
+  x.strokeStyle='#8b5a33';x.lineWidth=2;rr(80,80,1040,H-160,14);x.stroke();
+  // little moles in corners
+  const mole=(mx,my,s)=>{x.save();x.translate(mx,my);x.scale(s,s);x.fillStyle='#8b5a33';x.beginPath();x.ellipse(0,0,40,38,0,Math.PI,0);x.fill();x.fillRect(-40,0,80,6);x.fillStyle='#1b120b';x.beginPath();x.arc(-13,-14,5,0,7);x.arc(13,-14,5,0,7);x.fill();x.fillStyle='#f28c9b';x.beginPath();x.ellipse(0,-3,7,5,0,0,7);x.fill();x.fillStyle='#3a2a1b';x.beginPath();x.ellipse(0,8,52,10,0,0,7);x.fill();x.restore()};
+  mole(190,190,1.1);mole(1010,190,1.1);
+  x.textAlign='center';x.fillStyle='#8b5a33';x.font=`700 30px ${FR}`;x.fillText('B1 Lesson 6 · Focal Point 2',600,160);
+  x.fillStyle='#2a2118';x.font=`900 68px ${TC}`;x.fillText('打地鼠文法挑戰證書',600,250);
+  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText('茲證明',600,315);
+  x.fillStyle='#2a2118';let fs=64;x.font=`900 ${fs}px ${TC}`;while(x.measureText(who).width>760&&fs>30){fs-=4;x.font=`900 ${fs}px ${TC}`}
+  x.fillText(who,600,395);
+  const tw=Math.max(260,x.measureText(who).width+60);x.strokeStyle='#ffc93c';x.lineWidth=5;x.beginPath();x.moveTo(600-tw/2,415);x.lineTo(600+tw/2,415);x.stroke();
+  if(cls){x.fillStyle='#6d6252';x.font=`500 26px ${TC}`;x.fillText(cls,600,455)}
+  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText(`完成 not only… but also… 10 題打地鼠，第一次就打對 ${first} / ${n} 題`,600,475+y0);
+  x.fillStyle='#2fb36d';x.font=`700 120px ${FR}`;const sw=x.measureText(String(pct)).width;x.fillText(String(pct),600-30,595+y0);x.font=`900 48px ${TC}`;x.textAlign='left';x.fillText('分',600-30+sw/2+12,595+y0);x.textAlign='center';
+  for(let i=0;i<3;i++){const cx=520+i*80,cy=650+y0;x.fillStyle=i<stars?'#ffc93c':'#e4dfcf';x.beginPath();for(let k=0;k<10;k++){const r=k%2?14:32,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill()}
+  x.strokeStyle='#e4dfcf';x.lineWidth=2;x.beginPath();x.moveTo(120,secY);x.lineTo(1080,secY);x.stroke();
+  if(miss.length){
+    x.fillStyle='#ef5b4c';x.font=`900 30px ${TC}`;x.fillText(`還要加強的題目（${miss.length} 個）`,600,secY+48);
+    const cw=960/cols;
+    miss.forEach((m,i)=>{const cx=120+cw*(i%cols)+cw/2,cy=secY+70+Math.floor(i/cols)*78;
+      x.fillStyle='#fdecea';rr(cx-cw/2+8,cy,cw-16,66,12);x.fill();
+      x.fillStyle='#2a2118';x.font=`700 28px ${FR}`;x.fillText(m.w,cx,cy+30);
+      x.fillStyle='#6d6252';x.font=`500 19px ${TC}`;x.fillText(`${m.p} ${m.z}`,cx,cy+56)});
+  }else{x.fillStyle='#2fb36d';x.font=`900 30px ${TC}`;x.fillText('全部第一次就打對，沒有要加強的題目！',600,secY+48)}
+  x.fillStyle='#2a2118';x.font=`700 26px ${TC}`;
+  x.textAlign='left';x.fillText(`遊戲積分 ${score}　最高連擊 ${best}`,120,footY);
+  x.textAlign='right';x.fillText(today(),1080,footY);
+  return c.toDataURL('image/png');
+}
+async function end(){
+  sfx('win');const m=[...missed];
+  if(practice){
+    $('panel').innerHTML=`<span class="tag">錯題練習完成</span><h2>練習完成！</h2><p>這一輪分數 ${score}。</p>
+      ${m.length?`<p style="margin-bottom:0">還是有點卡的題目</p><ul class="miss">${m.map(w=>`<li><b>${w.w}</b><span>${w.p} ${w.z}</span></li>`).join('')}</ul>`:''}
+      <div class="acts">${m.length?'<button class="go" id="rm" type="button">再練一次錯題</button>':''}<button class="ghost" id="ra" type="button">兩關重新挑戰</button></div>`;
+  }else{
+    const pct=Math.round(first/10*100);
+    $('panel').innerHTML=`<span class="tag">兩關完成</span><h2>得分 ${pct} 分　${pct===100?'全部打中！':pct>=80?'很厲害！':'繼續加油！'}</h2>
+      <div id="cw" style="color:var(--soft);font-weight:700">證書製作中…</div>
+      <div class="acts">${m.length?'<button class="go" id="rm" type="button">只練錯的題目</button>':''}<button class="${m.length?'ghost':'go'}" id="ra" type="button">兩關重新挑戰</button></div>`;
+    try{const url=await drawCert();$('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的打地鼠文法挑戰證書，得分 ${pct} 分" src="${url}"><p style="font-weight:700">請截圖保存證書，交給老師</p>`}
+    catch(e){$('cw').textContent=`${who}　第一次就打對 ${first} / 10（${today()}）`}
+  }
+  if($('rm'))$('rm').onclick=()=>{practice=true;score=0;combo=0;const list=[...m];missed=[];startLevel(0,list)};
+  $('ra').onclick=()=>{practice=false;score=0;combo=0;best=0;first=0;missed=[];startLevel(1,W.filter(x=>x.lv===1))};
+}
+/* ---------- QR ---------- */
+let made=false;
+$('qrb').onclick=()=>{$('qr').hidden=false;if(made)return;
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload=()=>{new QRCode($('qrc'),{text:GAME_URL,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});made=true};
+  s.onerror=()=>{$('qrc').textContent=GAME_URL};document.body.appendChild(s)};
+$('qrx').onclick=()=>$('qr').hidden=true;
+}
+</script>
+</body>
+</html>
