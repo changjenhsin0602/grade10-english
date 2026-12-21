@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 L6 Focal Point 2 選擇題挑戰</title>
+<meta name="claude:search" content="A ten-question multiple-choice grammar quiz game for high school students on Book 1 Lesson 6 Focal Point 2, not only A but also B. Each question has three choices and checks the definition, which part is emphasized, matching parts of speech, and verb agreement with the second subject. March music, retry of missed questions and a score certificate.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#1f5f8b;--card:#fff;--ink:#1e2a3a;--soft:#4a5568;--acc:#ffc93c;--ok:#2fb36d;--bad:#d62828;--A:#b8431c;--B:#17716f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:17px/1.5 Arial,"Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{max-width:760px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(22px,5vw,30px);line-height:1.1;margin:0}
+h1 span{color:var(--acc)}
+.tb{display:flex;gap:8px}.tb button{background:rgba(255,255,255,.18);color:#fff;font-weight:700}.tb button[aria-pressed=true]{background:var(--acc);color:#1d2b29}
+main{max-width:760px;margin:0 auto;padding:6px 16px 40px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px}.pill b{font-size:19px}
+.bar{height:10px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,5vw,34px);box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.tag{display:inline-block;font-weight:700;font-size:14px;background:#e8f1f8;color:#1f5f8b;border-radius:999px;padding:2px 12px}
+.qt{font-size:clamp(21px,5vw,28px);font-weight:700;line-height:1.4;margin:12px 0 18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#f3f6f9;color:var(--ink);border:3px solid #dfe6ee;font-size:clamp(18px,4.4vw,23px);font-weight:700;padding:12px 16px;min-height:64px}
+.opt b{flex:none;width:38px;height:38px;border-radius:50%;background:#1f5f8b;color:#fff;display:grid;place-items:center}
+.opt.ok{background:#e3f6ec;border-color:var(--ok)}.opt.ok b{background:var(--ok)}
+.opt.no{background:#fde8e8;border-color:var(--bad)}.opt.no b{background:var(--bad)}
+.opt:disabled{cursor:default}
+.why{margin-top:14px;font-size:18px;font-weight:700;min-height:27px}.why.ok{color:var(--ok)}.why.no{color:var(--bad)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.go{background:#e0571f;color:#fff;font-weight:700;font-size:18px;padding:0 28px}
+.ghost{background:#e8f1f8;color:#1f5f8b;font-weight:700}
+.panel{text-align:center}.panel h2{font-size:30px;margin:8px 0}.panel p{color:var(--soft);max-width:460px;margin:8px auto 18px}
+.panel label{display:block;font-weight:700;text-align:left;max-width:340px;margin:0 auto 6px}
+.panel input{display:block;width:100%;max-width:340px;margin:0 auto 16px;font:16px Arial,"Noto Sans TC",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #dfe6ee}
+.cert{width:100%;max-width:600px;border-radius:12px;display:block;margin:14px auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.qr{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px;z-index:9}
+.qr>div{background:#fff;color:var(--ink);border-radius:20px;padding:26px;text-align:center;max-width:94vw}
+.qr #qrc{display:grid;place-items:center;margin:14px 0}.qr #qrc img,.qr #qrc canvas{width:min(70vmin,420px)!important;height:auto!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>B1 L6 <span>not only… but also… 選擇題</span></h1>
+  <div class="tb"><button id="mus" type="button" aria-pressed="false">音樂：關</button><button id="qrb" type="button">QR Code</button></div>
+</header>
+<main>
+  <div class="stats" id="stats" hidden><span class="pill">第 <b id="qn">1</b> / <span id="qt">10</span> 題</span><span class="pill">答對 <b id="sc">0</b></span><span class="pill">連續 <b id="cb">0</b></span></div>
+  <div class="bar" id="barw" hidden><i id="pb"></i></div>
+  <section class="card" id="card">
+    <div class="panel">
+      <span class="tag">Lesson 6 · Focal Point 2 · 10 題</span>
+      <h2>not only A but also B<br>選擇題挑戰</h2>
+      <p>每題三選一。答對會自動跳下一題；答錯會告訴你正確答案，這題會在最後再考一次。完成後會得到你的得分證書。</p>
+      <label for="nm">你的名字（會寫在證書上）</label><input id="nm" maxlength="20" autocomplete="off" placeholder="例如：王小明">
+      <label for="cl">班級座號（可不填）</label><input id="cl" maxlength="20" autocomplete="off" placeholder="例如：101-23">
+      <div class="acts"><button class="go" id="go" type="button">開始挑戰</button></div>
+    </div>
+  </section>
+</main>
+<div class="qr" id="qr" hidden><div><b style="font-size:22px">掃描 QR Code 進入遊戲</b><div id="qrc"></div><button class="go" id="qrx" type="button">關閉</button></div></div>
+<script>
+{
+const GAME_URL='https://changjenhsin0602.github.io/grade10-english/B1/L6-fp2-quiz/';
+// [題目, [選項…], 正確選項, 說明]
+const Q=[
+["not only A but also B 的意思是？",["不但 A，而且 B","不是 A，就是 B","既不是 A，也不是 B"],"不但 A，而且 B","定義：not only A but also B ＝ 不但 A，而且 B。"],
+["not only… but also… 是哪一種詞？",["對等連接詞","介系詞","副詞"],"對等連接詞","定義：它是對等連接詞，把 A 和 B 連在一起。"],
+["Salmon is not only delicious but also really healthy.　說話的人想強調的是？",["delicious","really healthy","兩個一樣重要"],"really healthy","重點在後面的 B：really healthy。"],
+["用 not only A but also B 時，A 和 B 的詞性要？",["一樣","不一樣","都可以"],"一樣","寫法：A、B 詞性一樣（例如 Adj ＝ Adj）。"],
+["The man’s speech was not only interesting but also ______.",["power","powerful","powerfully"],"powerful","interesting 是 Adj，所以 B 也要 Adj：powerful。"],
+["The artist is famous not only for his paintings but also ______.",["his poems","for his poems","poems are"],"for his poems","for his paintings 是 Prep. phrase，B 也要 Prep. phrase：for his poems。"],
+["兩個 S 時：Not only S1 but also S2 + V，V 要跟著？",["S1","S2","都可以"],"S2","寫法：V 跟著 S2（離 V 最近的 S）。"],
+["Not only salmon but also many other types of fish ______ healthy choices.",["is","are","be"],"are","S2 是 many other types of fish（複數），所以 V 用 are。"],
+["Not only you but also I ______ responsible.",["am","are","is"],"am","S2 是 I，所以 V 用 am。"],
+["Joe was not only patient but also very ______ to finish his work.",["determined","determine","determination"],"determined","patient 是 Adj，所以 B 也要 Adj：determined。"]
+].map(([q,o,a,why],i)=>({id:i,n:i+1,q,o,a,why,w:a,p:'第'+(i+1)+'題',z:''}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=$('card');
+let who='',cls='',queue=[],total=0,done=0,score=0,combo=0,best=0,first=0,missed=[],retried=new Set(),cur=null,locked=false,practice=false,autoT=null;
+/* ---------- audio: fast drum beat ---------- */
+let ac=null,master=null,musicOn=false,musicTimer=null,step=0,noiseBuf=null;
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);}catch(e){ac=null}}
+function tone(f,t,d,type,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function noise(t,d,vol,hp){if(!ac)return;if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)}
+function kick(t,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)}
+function tom(t,f,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.25);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.32)}
+const N={C3:130.8,D3:146.8,E3:164.8,G3:196,A3:220,A2:110,F2:87.3,G2:98,E2:82.4,C4:261.6,D4:293.7,E4:329.6,G4:392,A4:440,C5:523.3,D5:587.3,E5:659.3,G5:784};
+// filtered synth (bass / chord stabs) — no chiptune melody
+function synth(f,t,d,vol,cut,type){if(!ac)return;const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type=type||'sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(120,cut*.3),t+d);fl.Q.value=4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+const BEAT=.24; // 8th notes, march tempo ≈ 125 BPM
+const F={D3:146.8,G3:196,C3:130.8,F2:87.3,G2:98,C2:65.4,E3:164.8,A3:220,B3:246.9,C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+// 4 bars of 4/4, C – F – G – C (original march tune)
+const MEL=[["G4",2],0,["C5",2],0,["E5",2],0,["G5",1],["E5",1],
+           ["F5",2],0,["A4",2],0,["C5",2],0,["F5",1],["E5",1],
+           ["D5",2],0,["B4",2],0,["G4",2],0,["B4",1],["D5",1],
+           ["C5",2],0,["G4",1],["E4",1],["C5",3],0,0,0];
+const CH=[["C3","G2",["E4","G4","C5"]],["F2","C3",["F4","A4","C5"]],["G2","D3",["D4","G4","B4"]],["C3","G2",["E4","G4","C5"]]];
+function brass(f,t,d,vol){synth(f,t,d,vol,2600);synth(f*1.004,t,d,vol*.7,2200)}
+function schedule(){if(!ac||!musicOn)return;const t0=ac.currentTime+.05;
+  for(let k=0;k<8;k++){const s=(step+k)%32,bar=s>>3,i=s&7,t=t0+k*BEAT,ch=CH[bar];
+    // bass drum on 1 and 3, snare on 2 and 4 with a little roll, cymbal on bar 1 & 3
+    if(i===0||i===4)kick(t,1);
+    if(i===2||i===6)noise(t,.14,.3,1500);
+    if(i===7){noise(t,.06,.18,1800);noise(t+BEAT/2,.06,.22,1800)}
+    if(i===0&&bar%2===0)noise(t,.9,.12,5000);
+    if(s===31){[0,1,2,3].forEach(r=>noise(t+r*BEAT/4,.05,.15+r*.04,1600))}
+    // tuba oom-pah + chord on the off-beats
+    if(i===0)synth(F[ch[0]],t,BEAT*1.6,.26,700,'triangle');
+    if(i===4)synth(F[ch[1]],t,BEAT*1.6,.22,700,'triangle');
+    if(i===2||i===6)ch[2].forEach(n=>synth(F[n],t,BEAT*.7,.03,1800));
+    const m=MEL[s];if(m)brass(F[m[0]],t,BEAT*m[1]*.95,.05);
+  }step=(step+8)%32}
+function setMusic(on){musicOn=on;$('mus').textContent='音樂：'+(on?'開':'關');$('mus').setAttribute('aria-pressed',on);clearInterval(musicTimer);if(on){initAudio();if(ac&&ac.state==='suspended')ac.resume();schedule();musicTimer=setInterval(schedule,8*BEAT*1000)}}
+function sfx(k){initAudio();if(!ac)return;const t=ac.currentTime+.01;
+  if(k==='ok'){noise(t,.08,.5,300);tone(N.E5,t+.02,.15,'triangle',.2);tone(N.G5,t+.1,.25,'triangle',.2)}
+  else if(k==='bad'){tone(220,t,.18,'sawtooth',.07);tone(170,t+.12,.25,'sawtooth',.07)}
+  else if(k==='pop'){tone(700,t,.06,'sine',.05)}
+  else if(k==='win'){[N.C5,N.E5,N.G5,N.C5*2].forEach((f,i)=>tone(f,t+i*.12,.35,'triangle',.2))}}
+$('mus').onclick=()=>setMusic(!musicOn);
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function stats(){$('qn').textContent=Math.min(done+(locked?0:1),total);$('qt').textContent=total;$('sc').textContent=first;$('cb').textContent=combo;$('pb').style.width=(done/total*100)+'%'}
+function start(list,isPractice){practice=isPractice;queue=[...list];total=queue.length;done=0;retried=new Set();if(!isPractice){score=0;combo=0;best=0;first=0;missed=[]}else{missed=[]}
+  ['stats','barw'].forEach(id=>$(id).hidden=false);next()}
+function next(){
+  clearTimeout(autoT);
+  if(!queue.length) return end();
+  cur=queue.shift();locked=false;stats();
+  const opts=shuf(cur.o);
+  card.innerHTML=`<span class="tag">第 ${cur.n} 題${retried.has(cur.id)?'・再試一次':''}</span><div class="qt">${esc(cur.q)}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" type="button" data-v="${esc(o)}"><b>${'ABC'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="why" id="why" aria-live="polite"></div><div class="acts" id="nx" hidden><button class="go" id="nb" type="button">下一題</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+}
+function pick(btn){
+  if(locked) return;locked=true;
+  const all=[...card.querySelectorAll('.opt')];all.forEach(b=>b.disabled=true);
+  const right=btn.dataset.v===cur.a;
+  all.find(b=>b.dataset.v===cur.a).classList.add('ok');
+  const why=$('why');
+  if(right){
+    sfx('ok');if(!retried.has(cur.id)){first++;combo++;best=Math.max(best,combo);score+=10+Math.min(combo-1,10)*2}
+    why.className='why ok';why.textContent='答對了！'+cur.why;done++;stats();
+    autoT=setTimeout(next,2200);
+  }else{
+    btn.classList.add('no');sfx('bad');combo=0;card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    why.className='why no';why.textContent='正確答案是「'+cur.a+'」。'+cur.why;
+    if(!missed.includes(cur)) missed.push(cur);
+    if(!retried.has(cur.id)){retried.add(cur.id);queue.push(cur);total++}
+    done++;stats();$('nx').hidden=false;$('nb').textContent=queue.length?'下一題':'看成績';$('nb').onclick=next;$('nb').focus();
+  }
+}
+function today(){const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`}
+async function drawCert(){
+  const n=10,pct=Math.round(first/n*100),stars=pct===100?3:pct>=80?2:pct>=60?1:0;
+  try{await Promise.all(['900 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(f=>document.fonts.load(f,'分文法選擇題挑戰證書茲證明第六課題完成第五課個兩關一次就對總分最高連擊正確率年月日還要加強的全部沒有'+who+cls+W.map(x=>x.z).join(''))))}catch(e){}
+  const y0=cls?30:0,miss=[...missed],cols=3,rows=Math.ceil(miss.length/cols);
+  const secY=725+y0,ext=miss.length?70+rows*78:60,footY=secY+ext+50,H=footY+100;
+  const c=document.createElement('canvas');c.width=1200;c.height=H;const x=c.getContext('2d');
+  const TC='Arial,"Noto Sans TC",sans-serif',FR='Arial,"Noto Sans TC",sans-serif';
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  x.fillStyle='#4aa83a';x.fillRect(0,0,1200,H);
+  x.fillStyle='#fffdf6';rr(36,36,1128,H-72,28);x.fill();
+  x.strokeStyle='#e0571f';x.lineWidth=10;rr(62,62,1076,H-124,20);x.stroke();
+  x.strokeStyle='#8b5a33';x.lineWidth=2;rr(80,80,1040,H-160,14);x.stroke();
+  // little moles in corners
+  const mole=(mx,my,s)=>{x.save();x.translate(mx,my);x.scale(s,s);x.fillStyle='#8b5a33';x.beginPath();x.ellipse(0,0,40,38,0,Math.PI,0);x.fill();x.fillRect(-40,0,80,6);x.fillStyle='#1b120b';x.beginPath();x.arc(-13,-14,5,0,7);x.arc(13,-14,5,0,7);x.fill();x.fillStyle='#f28c9b';x.beginPath();x.ellipse(0,-3,7,5,0,0,7);x.fill();x.fillStyle='#3a2a1b';x.beginPath();x.ellipse(0,8,52,10,0,0,7);x.fill();x.restore()};
+  
+  x.textAlign='center';x.fillStyle='#8b5a33';x.font=`700 30px ${FR}`;x.fillText('B1 Lesson 6 · Focal Point 2',600,160);
+  x.fillStyle='#2a2118';x.font=`900 68px ${TC}`;x.fillText('文法選擇題挑戰證書',600,250);
+  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText('茲證明',600,315);
+  x.fillStyle='#2a2118';let fs=64;x.font=`900 ${fs}px ${TC}`;while(x.measureText(who).width>760&&fs>30){fs-=4;x.font=`900 ${fs}px ${TC}`}
+  x.fillText(who,600,395);
+  const tw=Math.max(260,x.measureText(who).width+60);x.strokeStyle='#ffc93c';x.lineWidth=5;x.beginPath();x.moveTo(600-tw/2,415);x.lineTo(600+tw/2,415);x.stroke();
+  if(cls){x.fillStyle='#6d6252';x.font=`500 26px ${TC}`;x.fillText(cls,600,455)}
+  x.fillStyle='#6d6252';x.font=`500 28px ${TC}`;x.fillText(`完成 not only… but also… 10 題選擇題，第一次就答對 ${first} / ${n} 題`,600,475+y0);
+  x.fillStyle='#2fb36d';x.font=`700 120px ${FR}`;const sw=x.measureText(String(pct)).width;x.fillText(String(pct),600-30,595+y0);x.font=`900 48px ${TC}`;x.textAlign='left';x.fillText('分',600-30+sw/2+12,595+y0);x.textAlign='center';
+  for(let i=0;i<3;i++){const cx=520+i*80,cy=650+y0;x.fillStyle=i<stars?'#ffc93c':'#e4dfcf';x.beginPath();for(let k=0;k<10;k++){const r=k%2?14:32,a=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.fill()}
+  x.strokeStyle='#e4dfcf';x.lineWidth=2;x.beginPath();x.moveTo(120,secY);x.lineTo(1080,secY);x.stroke();
+  if(miss.length){
+    x.fillStyle='#ef5b4c';x.font=`900 30px ${TC}`;x.fillText(`還要加強的題目（${miss.length} 個）`,600,secY+48);
+    const cw=960/cols;
+    miss.forEach((m,i)=>{const cx=120+cw*(i%cols)+cw/2,cy=secY+70+Math.floor(i/cols)*78;
+      x.fillStyle='#fdecea';rr(cx-cw/2+8,cy,cw-16,66,12);x.fill();
+      x.fillStyle='#2a2118';x.font=`700 28px ${FR}`;x.fillText(m.w,cx,cy+30);
+      x.fillStyle='#6d6252';x.font=`500 19px ${TC}`;x.fillText(`${m.p} ${m.z}`,cx,cy+56)});
+  }else{x.fillStyle='#2fb36d';x.font=`900 30px ${TC}`;x.fillText('全部第一次就答對，沒有要加強的題目！',600,secY+48)}
+  x.fillStyle='#2a2118';x.font=`700 26px ${TC}`;
+  x.textAlign='left';x.fillText(`遊戲積分 ${score}　最高連擊 ${best}`,120,footY);
+  x.textAlign='right';x.fillText(today(),1080,footY);
+  return c.toDataURL('image/png');
+}
+
+async function end(){
+  sfx('win');const m=[...missed];$('pb').style.width='100%';
+  const pct=Math.round(first/10*100);
+  if(practice){
+    card.innerHTML=`<div class="panel"><span class="tag">錯題練習完成</span><h2>練習完成！</h2>${m.length?`<p>這幾題還要再看看：${m.map(x=>'第'+x.n+'題').join('、')}</p>`:'<p>這次全部答對了！</p>'}<div class="acts">${m.length?'<button class="go" id="rm" type="button">再練一次錯題</button>':''}<button class="ghost" id="ra" type="button">10 題重新挑戰</button></div></div>`;
+  }else{
+    card.innerHTML=`<div class="panel"><span class="tag">10 題完成</span><h2>得分 ${pct} 分　${pct===100?'全部答對！':pct>=80?'很厲害！':'繼續加油！'}</h2><div id="cw" style="color:var(--soft);font-weight:700">證書製作中…</div><div class="acts">${m.length?'<button class="go" id="rm" type="button">只練錯的題目</button>':''}<button class="${m.length?'ghost':'go'}" id="ra" type="button">10 題重新挑戰</button></div></div>`;
+    try{const url=await drawCert();$('cw').outerHTML=`<img class="cert" alt="${esc(who)} 的文法選擇題挑戰證書，得分 ${pct} 分" src="${url}"><p style="font-weight:700;color:var(--ink)">請截圖保存證書，交給老師</p>`}
+    catch(e){$('cw').textContent=`${who}　第一次就答對 ${first} / 10（${today()}）`}
+  }
+  if($('rm'))$('rm').onclick=()=>start(m,true);
+  $('ra').onclick=()=>start(Q,false);
+}
+$('go').onclick=()=>{who=$('nm').value.trim();cls=$('cl').value.trim();if(!who){$('nm').focus();$('nm').placeholder='請先輸入名字';return}initAudio();setMusic(true);start(Q,false)};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('cl').focus()});
+$('cl').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+let made=false;
+$('qrb').onclick=()=>{$('qr').hidden=false;if(made)return;const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>{new QRCode($('qrc'),{text:GAME_URL,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});made=true};s.onerror=()=>{$('qrc').textContent=GAME_URL};document.body.appendChild(s)};
+$('qrx').onclick=()=>$('qr').hidden=true;
+}
+</script>
+</body>
+</html>
